@@ -1,55 +1,81 @@
-# otuapi-image-mcp
+# otuapi-image-mcp（ZexAPI）
 
-给 Codex 使用的本地 MCP 工具，连接章鱼哥/otuapi 的图片接口。
+本地 MCP，连接章鱼哥 ZexAPI 图片服务。2026-11-25 按新版文档更新；保留 MCP 名称与 OTUAPI 环境变量兼容现有安装。
 
-## 环境变量
+## 同事首次安装
 
-必须设置：
-
-```powershell
-setx OTUAPI_API_KEY "你的兑换码或 API Key"
-```
-
-可选设置：
+在克隆的仓库根目录运行：
 
 ```powershell
-setx OTUAPI_BASE_URL "https://otuapi.com"
-setx OTUAPI_IMAGE_OUTPUT_DIR "D:\黑伞美工\raw\assets\generated"
-setx OTUAPI_IMAGE_MODEL "image2"
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\otuapi-image-mcp\setup.ps1
 ```
 
-设置后重启 Codex。
+需要 Node.js 20+。脚本安装锁定依赖、自动配置实际路径，安全提示输入本机 Key（可按 Enter 复用已有 Key），保留其他 Codex 配置并备份原配置，然后只读检查连接。完成后重启 Codex。完整步骤见仓库根 README 和 [[wiki/workflows/同事接入Codex作图接口]]。
 
-## 工具
+## 配置
 
-- `generate_image`: 文生图，或带参考图生成。
-- `edit_image`: 图生图/改图。
+密钥使用 `OTUAPI_API_KEY`（进程环境或 `<CODEX_HOME>/.env`（默认 `%USERPROFILE%\.codex\.env`）），不要写入仓库。
 
-默认模型：`image2`。
+可选环境变量：
 
-模型与接口格式：
+- `OTUAPI_BASE_URL`：默认 `https://api.zexapi.com`。
+- `OTUAPI_IMAGE_MODEL`：默认 `gpt-image-2.6`；也兼容 `OTUAPI_IMAGE_DEFAULT_MODEL`。
+- `OTUAPI_IMAGE_OUTPUT_DIR`：默认当前仓库的 `raw/assets/generated`（按脚本实际位置计算）。
+- `OTUAPI_REQUEST_TIMEOUT_MS`：默认 600000；MCP tool_timeout_sec 建议 660。
+- `OTUAPI_VIDEO_TASK_POLL_INTERVAL_MS`：默认 5000。
+- `OTUAPI_VIDEO_TASK_MAX_POLLS`：默认 120。
 
-- `image2` 默认走 OpenAI 兼容图片接口：`/v1/images/generations` 或 `/v1/images/edits`。
-- `nano_banana_2`、`nano_banana_pro-*` 默认走异步图片任务接口：`POST /v1/videos`，并轮询 `GET /v1/videos/{task_id}` 后下载结果图。
-- `gemini-3-pro-image-preview`、`gemini-3.1-flash-image-preview` 默认走 Gemini 原生同步接口：`/v1beta/models/{model}:generateContent`。
-- 也可以通过 `api_format` 强制指定：`auto`、`openai_images`、`generate_content`、`videos`。
-- `generateContent` 请求会写入 `generationConfig.responseModalities = ["TEXT", "IMAGE"]`，并把 `1024x1024` 等尺寸转换为 `imageConfig.aspectRatio`。
-- `videos` 请求会把 `1024x1024` 等尺寸转换为顶层 `aspect_ratio`，参考图字段使用顶层 `images`。
+更新后重新加载 MCP 或重启 Codex，已打开窗口可能仍持有旧进程。
 
-默认保存目录：`D:\黑伞美工\raw\assets\generated`。
+## 工具和请求
 
-## Banana 快速调用
+`check_connection` 只读检查鉴权与模型列表，不生成图片。可用 `npm run check` 从新 MCP 进程执行。
 
-`nano_banana_2` 直接通过 `model` 参数传入，`api_format` 保持默认 `auto` 即可；MCP 会自动走 `/v1/videos`。
+`generate_image`、`edit_image` 接受 prompt、model、size、images、api_format、stream、response_format、output_dir、filename_prefix。
+
+- 默认 GPT 同步：有参考图使用 `/v1/images/edits`，无参考图使用 `/v1/images/generations`；JSON 参考图字段为 `image`。
+- 默认 `stream: true` 使用 SSE 心跳；解析 `image_generation.completed`，不自动重试计费请求。可设 false 使用一次性 JSON。
+- 默认 `response_format: "b64_json"`；支持 `url` 并立即下载。
+- `nano_banana_*` 和 `nano-banana-*` 自动走 `/v1/videos` 异步并轮询；GPT 可用 `api_format: "videos"` 显式选择异步。
+- `gemini-*` 自动走 `/v1beta/models/{model}:generateContent`，使用 `["IMAGE"]` 和 imageConfig。
+- api_format 可选 auto / openai_images / generate_content / videos。
+- 旧 `image2` 映射为 `gpt-image-2`；两个旧 Gemini preview 名称映射到不带 preview 的名称。
+- 工具最多 10 张参考图；GPT 异步最多 8 张。产品任务必须传实拍参考图，产品母版规则见 AGENTS.md。
+
+Banana 当前推荐 `nano-banana-2.1`（1K）及其 2K / 4K 型号；同步可选 `gemini-nano-banana-2.1`。小说等明确的非产品纯文生图任务可不传参考图。
+
+## 模型和尺寸
+
+默认 `gpt-image-2.6` 1K，可显式选旧 `gpt-image-2`、固定 2K / 4K 型号及 flare / sunburst。账户实际支持以实时模型列表为准。
+
+| 档位 | 正方形 | 16:9 | 9:16 |
+| --- | --- | --- | --- |
+| 1K | 1024x1024 | 1280x720 | 720x1280 |
+| 2K | 2048x2048 | 2048x1152 | 1152x2048 |
+| 4K | 2880x2880 | 3840x2160 | 2160x3840 |
+
+不传 size 时按型号后缀选正方形。GPT 固定档位校验像素尺寸，旧 1792x1024 / 1024x1792 会被拒绝。Gemini 使用比例和档位，实际像素可能浮动。
 
 ```json
 {
-  "prompt": "生成亚马逊 A+ 图片，保留参考图产品外观一致性。",
-  "model": "nano_banana_2",
-  "size": "1792x1024",
+  "prompt": "按已确认的视觉方案处理参考图。产品物理特征以实拍为准。",
+  "model": "gpt-image-2",
+  "size": "1280x720",
   "images": ["https://example.com/reference.png"],
-  "filename_prefix": "773-a-plus-04"
+  "filename_prefix": "product-draft"
 }
 ```
 
-如果另一个 Codex 窗口已经打开，需要重启 Codex 或重载 MCP 后，才能看到 `model`、`api_format` 等新参数。
+资产保存到 raw/assets/generated，只有质检通过的终版才进入 output/imagegen；工具不会自动批准或复制正式交付。
+
+## 验证
+
+`npm test` 使用本地 HTTP 模拟服务，验证实际 MCP stdio 调用，不调用外部生图服务。`node --check server.mjs` 检查语法。
+
+如需绕过当前会话的旧 MCP 进程，可执行 `node run-image-task.mjs <task.json>`；JSON 结构为 `{ "name": "generate_image", "arguments": { ... } }`，结果保存在任务文件旁的 `.result.json` 中。该命令会真实提交计费请求，不是离线测试，不自动重试。
+
+## 文档
+
+- https://zexapi.com/docs/gpt-image-sync.html
+- https://zexapi.com/docs/gpt-image-async.html
+- https://zexapi.com/docs/banana-sync.html

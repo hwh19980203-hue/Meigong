@@ -1,12 +1,13 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 
 async function readDotEnvValue(name) {
-  const envPath = path.join(os.homedir(), ".codex", ".env");
+  const envPath = path.join(process.env.CODEX_HOME || path.join(os.homedir(), ".codex"), ".env");
   let content;
   try {
     content = await fs.readFile(envPath, "utf8");
@@ -29,17 +30,44 @@ async function readDotEnvValue(name) {
   return undefined;
 }
 
-const API_BASE_URL = (process.env.OTUAPI_BASE_URL || "https://otuapi.com").replace(/\/+$/, "");
+const API_BASE_URL = (process.env.OTUAPI_BASE_URL || "https://api.zexapi.com").replace(/\/+$/, "");
 let API_KEY = process.env.OTUAPI_API_KEY;
 API_KEY ||= await readDotEnvValue("OTUAPI_API_KEY");
-const DEFAULT_IMAGE_MODEL = process.env.OTUAPI_IMAGE_MODEL || process.env.OTUAPI_IMAGE_DEFAULT_MODEL || "image2";
-const DEFAULT_OUTPUT_DIR = process.env.OTUAPI_IMAGE_OUTPUT_DIR || "D:\\黑伞美工\\raw\\assets\\generated";
+const DEFAULT_IMAGE_MODEL = process.env.OTUAPI_IMAGE_MODEL || process.env.OTUAPI_IMAGE_DEFAULT_MODEL || "gpt-image-2.6";
+const REQUEST_TIMEOUT_MS = Number(process.env.OTUAPI_REQUEST_TIMEOUT_MS || 600000);
+const DEFAULT_OUTPUT_DIR = process.env.OTUAPI_IMAGE_OUTPUT_DIR || path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../raw/assets/generated");
 const VIDEO_TASK_POLL_INTERVAL_MS = Number(process.env.OTUAPI_VIDEO_TASK_POLL_INTERVAL_MS || 5000);
-const VIDEO_TASK_MAX_POLLS = Number(process.env.OTUAPI_VIDEO_TASK_MAX_POLLS || 48);
+const VIDEO_TASK_MAX_POLLS = Number(process.env.OTUAPI_VIDEO_TASK_MAX_POLLS || 120);
+
+function currentModel(model) {
+  return ({ image2: "gpt-image-2", "gemini-3-pro-image-preview": "gemini-3-pro-image", "gemini-3.1-flash-image-preview": "gemini-3.1-flash-image" })[model] || model;
+}
+
+const GPT_SIZES = [
+  ["1024x1024", "1280x720", "720x1280", "1248x832", "832x1248", "1152x864", "864x1152", "1120x896", "896x1120", "1456x624"],
+  ["2048x2048", "2048x1152", "1152x2048", "2048x1360", "1360x2048", "2048x1536", "1536x2048", "2048x1632", "1632x2048", "2048x880"],
+  ["2880x2880", "3840x2160", "2160x3840", "3504x2336", "2336x3504", "3264x2448", "2448x3264", "3200x2560", "2560x3200", "3696x1584"]
+];
+
+function validateRequest(model, size, images, apiFormat) {
+  const videos = usesVideosApi(model, apiFormat);
+  if (videos && /^gpt-image-/.test(model) && images.length > 8) {
+    throw new Error("GPT 异步接口最多支持 8 张参考图。");
+  }
+  if (/^gpt-image-/.test(model) && model !== "gpt-image-2.6-gif") {
+    const tier = /-4K$/.test(model) ? 2 : /-2K$/.test(model) ? 1 : 0;
+    const allowed = /-(flare|sunburst)(-vip)?$/.test(model) ? GPT_SIZES.flat() : GPT_SIZES[tier];
+    if (!allowed.includes(size)) throw new Error(`模型 ${model} 不支持尺寸 ${size}；请按新版文档选择尺寸，例如 ${allowed.slice(0, 3).join("、")}。`);
+  }
+}
+
+function defaultSizeForModel(model) {
+  return /-4K$/.test(model) ? "2880x2880" : /-2K$/.test(model) ? "2048x2048" : "1024x1024";
+}
 
 function requireApiKey() {
   if (!API_KEY) {
-    throw new Error("Missing OTUAPI_API_KEY. Set it in your user environment or C:\\Users\\Q\\.codex\\.env, then restart Codex.");
+    throw new Error("Missing OTUAPI_API_KEY. Run tools/otuapi-image-mcp/setup.ps1 or set the key in your environment or <CODEX_HOME>/.env, then restart Codex.");
   }
 }
 
@@ -64,10 +92,8 @@ function decodeImagePayload(value) {
     };
   }
 
-  return {
-    extension: "png",
-    buffer: Buffer.from(value, "base64")
-  };
+  const buffer = Buffer.from(value, "base64");
+  return { extension: extensionFromMimeType(sniffImageMimeType(buffer)), buffer };
 }
 
 function extensionFromMimeType(mimeType) {
@@ -75,6 +101,7 @@ function extensionFromMimeType(mimeType) {
   if (normalized.includes("webp")) {
     return "webp";
   }
+  if (normalized.includes("gif")) return "gif";
   if (normalized.includes("jpeg") || normalized.includes("jpg")) {
     return "jpg";
   }
@@ -82,6 +109,7 @@ function extensionFromMimeType(mimeType) {
 }
 
 function sniffImageMimeType(buffer) {
+  if (/^GIF8[79]a$/.test(buffer.subarray(0, 6).toString("ascii"))) return "image/gif";
   if (buffer.length >= 12 && buffer.subarray(0, 4).equals(Buffer.from([0x52, 0x49, 0x46, 0x46])) && buffer.subarray(8, 12).toString("ascii") === "WEBP") {
     return "image/webp";
   }
@@ -95,16 +123,46 @@ function sniffImageMimeType(buffer) {
 }
 
 async function downloadImage(url) {
-  const response = await fetch(url);
+  const response = await fetch(url, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
   if (!response.ok) {
     throw new Error(`Failed to download image URL: ${response.status} ${response.statusText}`);
   }
   const contentType = (response.headers.get("content-type") || "image/png").split(";")[0].trim();
-  return {
-    extension: extensionFromMimeType(contentType),
-    mimeType: contentType,
-    buffer: Buffer.from(await response.arrayBuffer())
-  };
+  const buffer = Buffer.from(await response.arrayBuffer());
+  const mimeType = contentType.startsWith("image/") ? contentType : sniffImageMimeType(buffer);
+  return { extension: extensionFromMimeType(mimeType), mimeType, buffer };
+}
+
+// The image SSE endpoint emits a completed object, rather than { data: [...] }.
+async function readImageSse(response) {
+  const decoder = new TextDecoder();
+  let buffer = "";
+  let result;
+  function completedResult() {
+    if (!result) throw new Error("Image SSE ended without an image_generation.completed result; no automatic retry was submitted.");
+    return result;
+  }
+  function event(block) {
+    const payload = block.split("\n").filter(line => line.startsWith("data:")).map(line => line.slice(5).trimStart()).join("\n");
+    if (payload === "[DONE]") return true;
+    if (!payload) return false;
+    const value = JSON.parse(payload);
+    if (value.error || /(?:failed|error)$/.test(value.type || "")) throw new Error(`Image SSE failed: ${value.error?.message || value.message || value.type}`);
+    if (value.type === "image_generation.completed") result = { created: value.created_at, data: [{ url: value.url, b64_json: value.b64_json }] };
+    else if (Array.isArray(value.data)) result = value;
+  }
+  for await (const chunk of response.body) {
+    buffer += decoder.decode(chunk, { stream: true });
+    buffer = buffer.replace(/\r\n/g, "\n");
+    let boundary;
+    while ((boundary = buffer.indexOf("\n\n")) !== -1) {
+      if (event(buffer.slice(0, boundary))) return completedResult();
+      buffer = buffer.slice(boundary + 2);
+    }
+  }
+  buffer += decoder.decode();
+  if (buffer.trim()) event(buffer);
+  return completedResult();
 }
 
 async function callImageApi(route, body) {
@@ -112,12 +170,15 @@ async function callImageApi(route, body) {
 
   const response = await fetch(`${API_BASE_URL}${route}`, {
     method: "POST",
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     headers: {
       Authorization: `Bearer ${API_KEY}`,
       "Content-Type": "application/json"
     },
     body: JSON.stringify(body)
   });
+
+  if (response.ok && response.headers.get("content-type")?.includes("text/event-stream")) return readImageSse(response);
 
   const text = await response.text();
   let json;
@@ -139,6 +200,7 @@ async function getImageApi(route) {
 
   const response = await fetch(`${API_BASE_URL}${route}`, {
     method: "GET",
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     headers: {
       Authorization: `Bearer ${API_KEY}`
     }
@@ -266,18 +328,22 @@ function aspectRatioFromSize(size) {
     .sort((a, b) => a.diff - b.diff)[0].ratio;
 }
 
-async function buildGenerateContentBody(prompt, images, size) {
+async function buildGenerateContentBody(prompt, images, size, model, responseFormat) {
   const parts = [{ text: prompt }];
   for (const image of images || []) {
     parts.push(await inlineDataPartFromInput(image));
   }
 
   const generationConfig = {
-    responseModalities: ["TEXT", "IMAGE"]
+    responseModalities: ["IMAGE"]
   };
   const aspectRatio = aspectRatioFromSize(size);
   if (aspectRatio) {
     generationConfig.imageConfig = { aspectRatio };
+    if (/^gemini-/.test(model)) {
+      const [width, height] = size.split("x").map(Number);
+      generationConfig.imageConfig.imageSize = width * height > 2048 * 2048 ? "4K" : Math.max(width, height) > 1456 ? "2K" : "1K";
+    }
   }
 
   return {
@@ -287,7 +353,8 @@ async function buildGenerateContentBody(prompt, images, size) {
         parts
       }
     ],
-    generationConfig
+    generationConfig,
+    response_format: responseFormat
   };
 }
 
@@ -295,8 +362,12 @@ function buildVideosBody(prompt, model, images, size) {
   const body = {
     model,
     prompt,
-    aspect_ratio: aspectRatioFromSize(size) || "auto"
+    ...(/^gpt-image-/.test(model) ? { size } : { aspect_ratio: aspectRatioFromSize(size) || "auto" })
   };
+  if (/^gemini-/.test(model)) {
+    const [width, height] = size.split("x").map(Number);
+    body.image_size = width * height > 2048 * 2048 ? "4K" : Math.max(width, height) > 1456 ? "2K" : "1K";
+  }
 
   if (images?.length) {
     body.images = images.map(videoImageInputFromInput);
@@ -316,7 +387,7 @@ function usesVideosApi(model, apiFormat) {
   if (apiFormat !== "auto") {
     return false;
   }
-  return /^nano_banana/i.test(model);
+  return /^nano[_-]banana/i.test(model);
 }
 
 function usesGenerateContent(model, apiFormat) {
@@ -330,6 +401,9 @@ function usesGenerateContent(model, apiFormat) {
 }
 
 async function saveFirstGenerateContentImage(json, outputDir, filenamePrefix) {
+  if (json?.data?.[0]?.b64_json || json?.data?.[0]?.url) {
+    return { filePath: await saveFirstOpenAIImage(json, outputDir, filenamePrefix), text: "" };
+  }
   const parts = json?.candidates?.[0]?.content?.parts;
   if (!Array.isArray(parts)) {
     throw new Error(`generateContent response did not contain candidates[0].content.parts: ${JSON.stringify(json).slice(0, 1000)}`);
@@ -392,6 +466,7 @@ async function saveVideoTaskImage(initialTask, outputDir, filenamePrefix) {
   if (task.status !== "completed") {
     throw new Error(`Video image task did not complete: ${JSON.stringify(task).slice(0, 1000)}`);
   }
+  task.url ||= task.image_url;
   if (!task.url) {
     throw new Error(`Completed video image task did not include a url: ${JSON.stringify(task).slice(0, 1000)}`);
   }
@@ -402,26 +477,51 @@ async function saveVideoTaskImage(initialTask, outputDir, filenamePrefix) {
 
 const commonSchema = {
   prompt: z.string().min(1).describe("图片提示词。"),
-  model: z.string().trim().min(1).default(DEFAULT_IMAGE_MODEL).describe("图片模型，例如 image2 或 nano_banana_2。"),
-  api_format: z.enum(["auto", "openai_images", "generate_content", "videos"]).default("auto").describe("接口格式；auto 会对 nano_banana* 使用 /v1/videos，对 gemini-* 使用 generateContent。"),
-  size: z.string().default("1024x1024").describe("图片尺寸，例如 1024x1024、1024x1792、1792x1024。"),
+  model: z.string().trim().min(1).default(DEFAULT_IMAGE_MODEL).transform(currentModel).describe("图片模型，默认 gpt-image-2.6；最新 Banana 系列用 nano-banana-2.1 或 gemini-nano-banana-2.1；兼容旧 image2 名称。"),
+  api_format: z.enum(["auto", "openai_images", "generate_content", "videos"]).default("auto").describe("auto：GPT 用图片同步接口，nano_banana/nano-banana 用异步任务，gemini-* 用 generateContent。"),
+  size: z.string().regex(/^\d+x\d+$/).optional().describe("像素尺寸；默认按模型档位选正方形。GPT 1K 常用 1024x1024、1280x720、720x1280。"),
+  stream: z.boolean().default(true).describe("图片同步接口使用 SSE 心跳以减少 524；不适用于 Gemini 或异步任务。"),
+  response_format: z.enum(["url", "b64_json"]).default("b64_json").describe("同步图片返回格式；默认 Base64，工具会保存为本地图片。"),
   output_dir: z.string().optional().describe("保存目录，默认保存到知识库 raw/assets/generated。"),
   filename_prefix: z.string().default("otuapi-image").describe("输出文件名前缀。")
 };
 
 const server = new McpServer({
   name: "otuapi-image-mcp",
-  version: "0.1.0"
+  version: "0.2.0"
 });
 
 server.tool(
+  "check_connection",
+  "只读检查 ZexAPI 鉴权、模型列表和当前配置，不提交生图或计费任务。",
+  {},
+  async () => {
+    const json = await getImageApi("/v1/models");
+    if (!Array.isArray(json.data)) throw new Error("Model API did not return data[].");
+    const models = json.data.map(item => item.id).filter(id => typeof id === "string");
+    const details = {
+      api_base_url: API_BASE_URL,
+      default_model: currentModel(DEFAULT_IMAGE_MODEL),
+      default_model_available: models.includes(currentModel(DEFAULT_IMAGE_MODEL)),
+      recommended_banana: "nano-banana-2.1",
+      recommended_banana_available: models.includes("nano-banana-2.1"),
+      output_dir: DEFAULT_OUTPUT_DIR,
+      model_count: models.length,
+      image_models: models.filter(id => /image|banana/i.test(id))
+    };
+    return { content: [{ type: "text", text: JSON.stringify(details, null, 2) }], structuredContent: details };
+  }
+);
+
+server.tool(
   "generate_image",
-  "使用 otuapi 的指定模型生成图片，可选参考图 URL/base64/data URL。",
+  "使用章鱼哥 ZexAPI 的指定模型生成图片；产品任务必须提供实拍参考图。",
   {
     ...commonSchema,
-    images: z.array(z.string()).default([]).describe("参考图 URL、base64 或 data URL，最多 10 张。")
+    images: z.array(z.string()).max(10).default([]).describe("参考图 URL、base64 或 data URL，最多 10 张；GPT 异步最多 8 张。")
   },
-  async ({ prompt, model, api_format, size, images, output_dir, filename_prefix }) => {
+  async ({ prompt, model, api_format, size = defaultSizeForModel(model), images, stream, response_format, output_dir, filename_prefix }) => {
+    validateRequest(model, size, images, api_format);
     if (usesVideosApi(model, api_format)) {
       const body = buildVideosBody(prompt, model, images, size);
       const json = await callImageApi("/v1/videos", body);
@@ -447,7 +547,7 @@ server.tool(
     }
 
     if (usesGenerateContent(model, api_format)) {
-      const body = await buildGenerateContentBody(prompt, images, size);
+      const body = await buildGenerateContentBody(prompt, images, size, model, response_format);
       const json = await callImageApi(`/v1beta/models/${modelRouteSegment(model)}:generateContent`, body);
       const result = await saveFirstGenerateContentImage(json, output_dir, filename_prefix);
 
@@ -472,14 +572,16 @@ server.tool(
     const body = {
       model,
       prompt,
-      size
+      size,
+      stream,
+      response_format
     };
 
     if (images?.length) {
       body.image = images.length === 1 ? images[0] : images;
     }
 
-    const json = await callImageApi("/v1/images/generations", body);
+    const json = await callImageApi(images?.length ? "/v1/images/edits" : "/v1/images/generations", body);
     const filePath = await saveFirstOpenAIImage(json, output_dir, filename_prefix);
 
     return {
@@ -501,12 +603,13 @@ server.tool(
 
 server.tool(
   "edit_image",
-  "使用 otuapi 的指定模型按参考图改图，图片可传 URL/base64/data URL。",
+  "使用章鱼哥 ZexAPI 的指定模型按参考图改图，图片可传 URL/base64/data URL。",
   {
     ...commonSchema,
     images: z.array(z.string()).min(1).max(10).describe("要编辑的图片 URL、base64 或 data URL，最多 10 张。")
   },
-  async ({ prompt, model, api_format, size, images, output_dir, filename_prefix }) => {
+  async ({ prompt, model, api_format, size = defaultSizeForModel(model), images, stream, response_format, output_dir, filename_prefix }) => {
+    validateRequest(model, size, images, api_format);
     if (usesVideosApi(model, api_format)) {
       const body = buildVideosBody(prompt, model, images, size);
       const json = await callImageApi("/v1/videos", body);
@@ -532,7 +635,7 @@ server.tool(
     }
 
     if (usesGenerateContent(model, api_format)) {
-      const body = await buildGenerateContentBody(prompt, images, size);
+      const body = await buildGenerateContentBody(prompt, images, size, model, response_format);
       const json = await callImageApi(`/v1beta/models/${modelRouteSegment(model)}:generateContent`, body);
       const result = await saveFirstGenerateContentImage(json, output_dir, filename_prefix);
 
@@ -558,6 +661,8 @@ server.tool(
       model,
       prompt,
       size,
+      stream,
+      response_format,
       image: images.length === 1 ? images[0] : images
     });
     const filePath = await saveFirstOpenAIImage(json, output_dir, filename_prefix);

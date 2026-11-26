@@ -507,3 +507,32 @@
 - 新版稳定资产：`raw/assets/generated/vintage-swim-ring-aplus-04-family-beach-four-sizes-v2.png`。
 - 970 × 600 px 正式交付：`output/imagegen/多尺寸复古泳圈-A+/vintage-swim-ring-aplus-04-family-beach-four-sizes-v2.png`。
 - 旧版站立比较图保留为历史稿，不作为当前 A+04 引用。
+
+
+## [2026-11-25] update | 升级章鱼哥 ZexAPI 图片接口设置
+
+- 按用户提供的新网站同步更新 MCP 实现、README、AGENTS.md 与 [[wiki/workflows/Otuapi做图接口工作流]]。
+- 基址改为 `https://api.zexapi.com`，默认模型 `gpt-image-2`；兼容旧模型名，参考图走编辑端点，支持 SSE、Base64 保存、新尺寸校验及 GIF 文件类型。
+- 更新本机 Codex 的 otuapi_image 配置，沿用原密钥；旧会话需重载 MCP 或重启。
+- 三个文档 API 域名的模型列表均 HTTP 200；本地模拟测试验证请求与返回处理，未提交线上生图任务。
+- 保留实拍参考、母版锁定、质检及连续两轮失败止损规则；未修改用户原始资料。
+
+
+## [2026-11-25] update | 最新模型设置与 Banana 2.1 真实生图验证
+
+- 用户明确要求全部更新最新并生成《蛊真人》测试图；核对网站当前目录与账户模型列表，默认 GPT 升级为 `gpt-image-2.6`，Banana 推荐为 `nano-banana-2.1`。
+- 同步更新本机 Codex 配置、MCP 默认值、README、AGENTS 和工作流。明确非产品纯文生图例外，产品实拍参考要求保留。
+- 新增 `run-image-task.mjs`，通过新的 MCP 进程执行真实任务，避免使用旧会话进程；本地模拟测试和语法检查通过。
+- 线上提交 1 次 `nano-banana-2.1`，任务 completed；实测得到 1376×768 JPEG，已查看并通过测试图质检，未重复生成。
+- 原图与参数、返回记录保存在 raw/assets/generated；终版复制到 output/imagegen/接口测试-蛊真人。
+- 新建 [[wiki/cases/2026-11-25-Banana2.1-蛊真人接口测试]]，更新索引、验证边界和日志。
+
+
+## [2026-11-25] update | GitHub 同步与同事一次性接入
+
+- 按用户要求纳入本次 GitHub 同步：近期 ZexAPI 更新、Banana 2.1 生图原图、提示词参数、返回记录和案例。
+- 新增根 README、[[wiki/workflows/同事接入Codex作图接口]]、setup.ps1 / setup.mjs 和只读 check_connection；入口与索引已补齐。
+- 移除 MCP 默认输出目录对 Q 电脑的硬编码，按仓库位置计算路径；安装器保留其他 Codex 设置并备份本机配置。
+- Key 只保存在各自本机环境或 <CODEX_HOME>/.env，安装时安全输入；公开仓库不含 Key，不承诺克隆后零配置调用。
+- 已验证独立目录全新 npm ci、包含空格与中文的路径、隔离配置安装、3 项自动测试和本机真实模型列表自检；本轮未新增线上生图调用。
+- 原有无关 temp_gen786.ps1 不纳入本次提交；node_modules、output、本机配置和密钥不上传。

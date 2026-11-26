@@ -30,6 +30,12 @@ tools/*
 !tools/otuapi-image-mcp/server.mjs
 tools/otuapi-image-mcp/node_modules/
 
+# Local credentials (never publish company API keys)
+.env
+.env.*
+!.env.example
+*.pem
+
 # Contract artifacts
 contract-*.b64
 
