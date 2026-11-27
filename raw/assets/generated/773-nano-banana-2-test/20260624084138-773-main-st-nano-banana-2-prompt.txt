@@ -9,10 +9,7 @@ Bottom row: Cross ? B ? L ? E ? S ? S ? Cross (7 flags)
 
 Use the real product reference photos as the sole appearance guide. Show the banner product only. Clean Amazon product photography, soft studio lighting, crisp edges. No extra text outside the product letters and cross symbols.
 
-Endpoint: /v1/videos
-Task endpoint: /v1/videos/{task_id}
 Model: nano_banana_2
-Task ID: task_ArU45fTKHXJWxdlsLlZvG9HaooJdW5jp
 Result URL: https://videos-us3.ss2.life/file3/17baeeb8d0524900bb76484541ec570c.png
 
 References:

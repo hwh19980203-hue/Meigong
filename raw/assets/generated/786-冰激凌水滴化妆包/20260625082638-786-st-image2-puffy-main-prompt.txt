@@ -12,7 +12,6 @@ No text, no logos, no watermarks, no badges, no props, no hands, no lifestyle ba
 
 Output size: 1600x1600 pixels.
 
-Endpoint: /v1/images/generations
 Model: image2
 Size: 1024x1024
 References:

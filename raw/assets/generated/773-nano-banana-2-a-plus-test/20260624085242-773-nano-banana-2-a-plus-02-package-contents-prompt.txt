@@ -8,11 +8,8 @@ English labels to render clearly: "What's Included", "2 Complete Sets", "24 Flag
 
 No A letter flag. No double-layer material label. No gold, metallic finish, glitter, watermark, brand logo, or extra product types.
 
-Endpoint: /v1/videos
-Task endpoint: /v1/videos/{task_id}
 Model: nano_banana_2
 Aspect ratio: 16:9
-Task ID: task_JUbhDkxuMDjnVQ1fJaY1eojx1kjIe6wn
 Result URL: https://videos-us3.ss2.life/file5/45d53bee982347ad977d2aa2b64dc2db.png
 
 References:

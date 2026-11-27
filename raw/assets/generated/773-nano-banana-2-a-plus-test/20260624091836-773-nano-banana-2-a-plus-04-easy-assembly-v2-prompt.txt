@@ -15,11 +15,8 @@ Product appearance: white paper pennant main body, pink scalloped decorative bor
 
 Use only the short step labels "THREAD", "TIE", "HANG". Keep all visible letters complete and readable. No A letter flag, no wrong spelling, no missing crosses, no white string, no gold, no glitter, no watermark, no brand logo.
 
-Endpoint: /v1/videos
-Task endpoint: /v1/videos/{task_id}
 Model: nano_banana_2
 Aspect ratio: 16:9
-Task ID: task_OKXBjuhVMsinVrU9Q1H7y7ccEMs2PizF
 Result URL: https://videos-us3.ss2.life/file2/06079eb813fc402cb1415ac96734d2c2.png
 
 References:

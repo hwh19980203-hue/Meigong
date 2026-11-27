@@ -23,17 +23,13 @@ desktop.ini
 tmp/
 output/
 tools/*
-!tools/otuapi-image-mcp/
-!tools/otuapi-image-mcp/README.md
-!tools/otuapi-image-mcp/package.json
-!tools/otuapi-image-mcp/package-lock.json
-!tools/otuapi-image-mcp/server.mjs
-tools/otuapi-image-mcp/node_modules/
 
-# Local credentials (never publish company API keys)
+# Local credentials and scripts
 .env
 .env.*
-!.env.example
+*.key
+temp_gen*.ps1
+.obsidian/plugins/*/data.json
 *.pem
 
 # Contract artifacts

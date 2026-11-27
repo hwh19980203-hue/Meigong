@@ -20,7 +20,6 @@ Hard invariants:
 
 Output: square Amazon main image.
 
-Endpoint: /v1/images/edits, fallback /v1/images/generations
 Model: image2
 Size: 1024x1024
 References:

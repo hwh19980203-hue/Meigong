@@ -10,11 +10,8 @@ Add one tasteful headline, rendered clearly and exactly: "God Bless Celebration 
 
 No gold, metallic finish, glitter, watermark, brand logo, extra letters, deformed flags, missing crosses, wrong spelling, or unrelated decorations.
 
-Endpoint: /v1/videos
-Task endpoint: /v1/videos/{task_id}
 Model: nano_banana_2
 Aspect ratio: 16:9
-Task ID: task_fqjDAaYUFcZTKauOIKMlOmObFcOJACGd
 Result URL: https://videos-us3.ss2.life/file2/f112b46b1e384500b4f75f3abd0df398.png
 
 References:

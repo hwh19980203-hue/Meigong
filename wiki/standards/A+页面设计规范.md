@@ -88,6 +88,10 @@ created: 2026-06-10
 
 ---
 
+## 模块和上线复核
+
+以目标站点后台所选模块显示的尺寸为准。补充替代文本和桌面、移动端预览，写实 AI 人物按后台适用规则标记。参见 [Amazon A+ 设计指南](https://sell.amazon.com/blog/a-plus-content-design-guide) 和 [[wiki/workflows/亚马逊图片从收资料到交付]]。
+
 ## 参见
 
 - [[wiki/standards/亚马逊主图规范]]

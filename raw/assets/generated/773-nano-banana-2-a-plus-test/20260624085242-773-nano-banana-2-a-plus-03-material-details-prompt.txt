@@ -8,11 +8,8 @@ Bottom detail cards: four clean circular close-up modules labeled exactly: "Sing
 
 Do not use the phrase "Double-Layer Paper". No extra letters beyond GOD / BLESS if visible. No gold, metallic finish, glitter, watermark, brand logo, or unrelated decorations.
 
-Endpoint: /v1/videos
-Task endpoint: /v1/videos/{task_id}
 Model: nano_banana_2
 Aspect ratio: 16:9
-Task ID: task_NAislryN2OW7h3vP5k5lLUJrGRx5crM4
 Result URL: https://videos-us3.ss2.life/file4/cc7b728b911641dea85b64f0a53d2563.png
 
 References:

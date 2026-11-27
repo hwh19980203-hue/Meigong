@@ -10,10 +10,7 @@ There are no cross flags in the top row. There are no flags before G and no flag
 
 Show product only, centered with clean spacing, soft studio lighting, crisp edges, no extra text outside the product letters and cross symbols.
 
-Endpoint: /v1/videos
-Task endpoint: /v1/videos/{task_id}
 Model: nano_banana_2
-Task ID: task_poaSs48Cb6sXj0m7jWBoOmtnz1p4lOoX
 Result URL: https://videos-us3.ss2.life/file2/3ac04889fcc74865b042289d835b1260.png
 
 References:

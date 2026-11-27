@@ -14,11 +14,8 @@ Product appearance must stay faithful: white paper pennants, pink scalloped deco
 
 Use only short labels: "THREAD", "TIE", "HANG". No A letter flag, no wrong spelling, no missing crosses, no white string, no gold, no glitter, no watermark, no brand logo.
 
-Endpoint: /v1/videos
-Task endpoint: /v1/videos/{task_id}
 Model: nano_banana_2
 Aspect ratio: 16:9
-Task ID: task_rG88V46aVDpRUeAA7Wck2uCK4DJneRQR
 Result URL: https://videos-us3.ss2.life/file2/03103498eecc49a4b960394083e86094.png
 
 References:

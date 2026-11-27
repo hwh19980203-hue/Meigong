@@ -10,11 +10,8 @@ Product appearance: white paper pennant main body, pink scalloped decorative bor
 
 No headline text required. No extra letters, no wrong spelling, no missing crosses, no gold, metallic finish, glitter, watermark, brand logo, or unrelated product props.
 
-Endpoint: /v1/videos
-Task endpoint: /v1/videos/{task_id}
 Model: nano_banana_2
 Aspect ratio: 16:9
-Task ID: task_zJl5PPkFMNnjKnLAVeqfobnfMECbLxba
 Result URL: https://videos-us3.ss2.life/file3/154f43fdc5e145219255f6eb5103e67b.png
 
 References:
