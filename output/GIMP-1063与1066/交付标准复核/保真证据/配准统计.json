@@ -1,0 +1,110 @@
+{
+  "red": {
+    "photo": 5,
+    "code": "1063-red16-01",
+    "dst": "01-首图（ST，白底实物替代手提花束）.jpg",
+    "inliers": 1808,
+    "axis_ratio": 1.00006,
+    "median_error": 0.12,
+    "notes": "裁切框相对于600像素宽实拍参考坐标"
+  },
+  "pink": {
+    "photo": 9,
+    "code": "1063-pink16-01",
+    "dst": "01-首图（ST，白底实物替代手提花束）.jpg",
+    "inliers": 1066,
+    "axis_ratio": 1.00056,
+    "median_error": 0.13,
+    "notes": "裁切框相对于600像素宽实拍参考坐标"
+  },
+  "redflat": {
+    "photo": 6,
+    "code": "1063-red-04",
+    "dst": "04-细节图（XJT）.jpg",
+    "inliers": 110,
+    "axis_ratio": 1.00015,
+    "median_error": 0.24,
+    "notes": "裁切框相对于600像素宽实拍参考坐标"
+  },
+  "pinkflat": {
+    "photo": 8,
+    "code": "1063-pink-04",
+    "dst": "04-细节图（XJT）.jpg",
+    "inliers": 71,
+    "axis_ratio": 1.00104,
+    "median_error": 0.28,
+    "notes": "裁切框相对于600像素宽实拍参考坐标"
+  },
+  "heart": {
+    "photo": 10,
+    "code": "1066-01",
+    "dst": "01-首图（ST，第六款空袋展示）.jpg",
+    "inliers": 1422,
+    "axis_ratio": 1.00055,
+    "median_error": 0.16,
+    "notes": "裁切框相对于600像素宽实拍参考坐标"
+  },
+  "squad": {
+    "photo": 3,
+    "code": "1066-01",
+    "dst": "01-首图（ST，第六款空袋展示）.jpg",
+    "inliers": 414,
+    "axis_ratio": 1.00051,
+    "median_error": 0.12,
+    "notes": "裁切框相对于600像素宽实拍参考坐标"
+  },
+  "favor": {
+    "photo": 1,
+    "code": "1066-01",
+    "dst": "01-首图（ST，第六款空袋展示）.jpg",
+    "inliers": 386,
+    "axis_ratio": 1.00085,
+    "median_error": 0.11,
+    "notes": "裁切框相对于600像素宽实拍参考坐标"
+  },
+  "rainbow": {
+    "photo": 6,
+    "code": "1066-01",
+    "dst": "01-首图（ST，第六款空袋展示）.jpg",
+    "inliers": 320,
+    "axis_ratio": 1.00226,
+    "median_error": 0.13,
+    "notes": "裁切框相对于600像素宽实拍参考坐标"
+  },
+  "gifts": {
+    "photo": 9,
+    "code": "1066-01",
+    "dst": "01-首图（ST，第六款空袋展示）.jpg",
+    "inliers": 279,
+    "axis_ratio": 1.00057,
+    "median_error": 0.11,
+    "notes": "裁切框相对于600像素宽实拍参考坐标"
+  },
+  "be": {
+    "photo": 8,
+    "code": "1066-01",
+    "dst": "01-首图（ST，第六款空袋展示）.jpg",
+    "inliers": 102,
+    "axis_ratio": 1.00204,
+    "median_error": 0.33,
+    "notes": "裁切框相对于600像素宽实拍参考坐标"
+  },
+  "roll": {
+    "photo": 14,
+    "code": "1066-01",
+    "dst": "01-首图（ST，第六款空袋展示）.jpg",
+    "inliers": 258,
+    "axis_ratio": 1.00092,
+    "median_error": 0.12,
+    "notes": "裁切框相对于600像素宽实拍参考坐标"
+  },
+  "fill": {
+    "photo": 4,
+    "code": "1066-01",
+    "dst": "01-首图（ST，第六款空袋展示）.jpg",
+    "inliers": 1022,
+    "axis_ratio": 1.00004,
+    "median_error": 0.13,
+    "notes": "裁切框相对于600像素宽实拍参考坐标"
+  }
+}

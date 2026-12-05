@@ -1,0 +1,218 @@
+{
+  "canvas": {
+    "width": 1600,
+    "height": 1600
+  },
+  "source": "C:\\Users\\Q\\AppData\\Local\\Temp\\codex-clipboard-8b82a17b-e78e-4794-8e84-20cd0f3f4bec.png",
+  "note": "Flattened artwork reconstructed into editable raster layers; hidden pixels cannot be recovered.",
+  "layers_top_to_bottom": [
+    {
+      "name": "title",
+      "file": "elements/00-title.png",
+      "left": 225,
+      "top": 65,
+      "width": 1150,
+      "height": 105
+    },
+    {
+      "name": "step-r1-c1",
+      "file": "elements/01-step-r1-c1.png",
+      "left": 108,
+      "top": 202,
+      "width": 374,
+      "height": 374
+    },
+    {
+      "name": "step-r1-c2",
+      "file": "elements/02-step-r1-c2.png",
+      "left": 610,
+      "top": 202,
+      "width": 374,
+      "height": 374
+    },
+    {
+      "name": "step-r1-c3",
+      "file": "elements/03-step-r1-c3.png",
+      "left": 1114,
+      "top": 202,
+      "width": 374,
+      "height": 374
+    },
+    {
+      "name": "step-r2-c1",
+      "file": "elements/04-step-r2-c1.png",
+      "left": 108,
+      "top": 655,
+      "width": 374,
+      "height": 374
+    },
+    {
+      "name": "step-r2-c2",
+      "file": "elements/05-step-r2-c2.png",
+      "left": 610,
+      "top": 655,
+      "width": 374,
+      "height": 374
+    },
+    {
+      "name": "step-r2-c3",
+      "file": "elements/06-step-r2-c3.png",
+      "left": 1114,
+      "top": 655,
+      "width": 374,
+      "height": 374
+    },
+    {
+      "name": "step-r3-c1",
+      "file": "elements/07-step-r3-c1.png",
+      "left": 108,
+      "top": 1119,
+      "width": 374,
+      "height": 374
+    },
+    {
+      "name": "step-r3-c2",
+      "file": "elements/08-step-r3-c2.png",
+      "left": 610,
+      "top": 1119,
+      "width": 374,
+      "height": 374
+    },
+    {
+      "name": "step-r3-c3",
+      "file": "elements/09-step-r3-c3.png",
+      "left": 1114,
+      "top": 1119,
+      "width": 374,
+      "height": 374
+    },
+    {
+      "name": "arrow-1",
+      "file": "elements/10-arrow-1.png",
+      "left": 505,
+      "top": 350,
+      "width": 85,
+      "height": 70
+    },
+    {
+      "name": "arrow-2",
+      "file": "elements/11-arrow-2.png",
+      "left": 1005,
+      "top": 350,
+      "width": 85,
+      "height": 70
+    },
+    {
+      "name": "arrow-3",
+      "file": "elements/12-arrow-3.png",
+      "left": 505,
+      "top": 805,
+      "width": 85,
+      "height": 70
+    },
+    {
+      "name": "arrow-4",
+      "file": "elements/13-arrow-4.png",
+      "left": 1005,
+      "top": 805,
+      "width": 85,
+      "height": 70
+    },
+    {
+      "name": "arrow-5",
+      "file": "elements/14-arrow-5.png",
+      "left": 505,
+      "top": 1268,
+      "width": 85,
+      "height": 70
+    },
+    {
+      "name": "arrow-6",
+      "file": "elements/15-arrow-6.png",
+      "left": 1005,
+      "top": 1268,
+      "width": 85,
+      "height": 70
+    },
+    {
+      "name": "number-1",
+      "file": "elements/16-number-1.png",
+      "left": 245,
+      "top": 570,
+      "width": 100,
+      "height": 70
+    },
+    {
+      "name": "number-2",
+      "file": "elements/17-number-2.png",
+      "left": 745,
+      "top": 570,
+      "width": 100,
+      "height": 70
+    },
+    {
+      "name": "number-3",
+      "file": "elements/18-number-3.png",
+      "left": 1250,
+      "top": 570,
+      "width": 100,
+      "height": 70
+    },
+    {
+      "name": "number-4",
+      "file": "elements/19-number-4.png",
+      "left": 245,
+      "top": 1028,
+      "width": 100,
+      "height": 72
+    },
+    {
+      "name": "number-5",
+      "file": "elements/20-number-5.png",
+      "left": 745,
+      "top": 1028,
+      "width": 100,
+      "height": 72
+    },
+    {
+      "name": "number-6",
+      "file": "elements/21-number-6.png",
+      "left": 1250,
+      "top": 1028,
+      "width": 100,
+      "height": 72
+    },
+    {
+      "name": "number-7",
+      "file": "elements/22-number-7.png",
+      "left": 245,
+      "top": 1490,
+      "width": 100,
+      "height": 78
+    },
+    {
+      "name": "number-8",
+      "file": "elements/23-number-8.png",
+      "left": 745,
+      "top": 1490,
+      "width": 100,
+      "height": 78
+    },
+    {
+      "name": "number-9",
+      "file": "elements/24-number-9.png",
+      "left": 1250,
+      "top": 1490,
+      "width": 100,
+      "height": 78
+    },
+    {
+      "name": "background",
+      "file": "elements/00-background.png",
+      "left": 0,
+      "top": 0,
+      "width": 1600,
+      "height": 1600
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+from pathlib import Path
+from PIL import Image,ImageOps,ImageFilter
+import json,numpy as np,cv2,hashlib
+p=Path(__file__).resolve().parent
+asset=Image.open(p/'photo-master-v3.png').convert('RGBA')
+meta=json.loads((p/'generation-v13-task.json.result.json').read_text(encoding='utf8'))['structuredContent']
+plate=ImageOps.fit(Image.open(meta['file_path']).convert('RGB'), (1600,1600), Image.Resampling.LANCZOS)
+canvas=Image.new('RGB',(1600,1600),'white')
+sock_layer=Image.new('RGBA',canvas.size)
+shadow=Image.new('L',canvas.size)
+
+def place_plate(box,center,limit,clean):
+ crop=ImageOps.contain(plate.crop(box),limit,Image.Resampling.LANCZOS)
+ rgb=np.asarray(crop,dtype=np.float32)
+ sat=rgb.max(axis=2)-rgb.min(axis=2)
+ lum=rgb.min(axis=2)
+ # Isolate subtle film and paper highlights without a visible studio-floor patch.
+ shift=np.clip((lum-clean)/32,0,1)*np.clip(1-sat/25,0,1)
+ rgb=rgb+(255-rgb)*shift[:,:,None]
+ w,h=crop.size
+ dx=np.minimum(np.arange(w),np.arange(w)[::-1])
+ dy=np.minimum(np.arange(h),np.arange(h)[::-1])
+ soft=Image.fromarray(np.uint8(255*np.clip(np.minimum(dx[None,:],dy[:,None])/16,0,1)))
+ canvas.paste(Image.fromarray(np.uint8(np.rint(rgb))),(round(center[0]-w/2),round(center[1]-h/2)),soft)
+
+# Align the larger gift with the top and bottom of the textile display.
+place_plate((80,63,705,1108),(330,566),(600,1126),211)
+order=(0,1,4,2,5,3)
+pair_centers=(801,1330)
+for i,n in enumerate(order):
+ row,col=divmod(i,2)
+ sx,sy=330+(n%3)*470,424+(n//3)*752
+ original=asset.crop((sx-230,sy-345,sx+230,sy+345))
+ original=original.crop(original.getbbox())
+ rgb=np.asarray(original.convert('RGB'),dtype=np.float32)/255
+ rgb=Image.fromarray(np.uint8(255*np.clip(rgb**.81,0,1)+.5))
+ rgb=rgb.filter(ImageFilter.UnsharpMask(radius=1.15,percent=29,threshold=5))
+ rgb.putalpha(original.getchannel('A'))
+ # One uniform scale per pair; small rotation and stagger give depth without hiding toes.
+ pair=[]
+ for angle in (8,16):
+  turn=rgb.rotate(angle,Image.Resampling.BICUBIC,expand=True)
+  pair.append(turn.crop(turn.getbbox()))
+ scale=min(383/max(piece.height for piece in pair),238/max(piece.width for piece in pair))
+ for j,piece in enumerate(pair):
+  piece=piece.resize((round(scale*piece.width),round(scale*piece.height)),Image.Resampling.LANCZOS)
+  cx=pair_centers[col]+(96 if j==0 else -96)
+  cy=(246,601,957)[row]+(-26 if j==0 else 27)
+  x,y=round(cx-piece.width/2),round(cy-piece.height/2)
+  a=piece.getchannel('A')
+  shadow.paste(a,(x+4,y+8),a)
+  sock_layer.alpha_composite(piece,(x,y))
+shadow=shadow.filter(ImageFilter.GaussianBlur(6)).point(lambda x:round(.12*x))
+canvas.paste((90,67,72),(0,0,1600,1600),shadow)
+canvas.paste(sock_layer,(0,0),sock_layer)
+# Place each cup independently, maintaining six distinct outlines and an even baseline.
+cuts=(87,330,550,786,1018,1254,1510)
+for i in range(6):
+ place_plate((cuts[i],1162,cuts[i+1],1478),(157+i*257,1402),(238,320),174)
+out=p/'1057-ST-v14-studio-review.jpg'
+canvas.save(out,quality=97,subsampling=0)
+canvas.resize((560,560),Image.Resampling.LANCZOS).save(p/'1057-ST-v14-mobile.jpg',quality=95)
+im=Image.open(out)
+assert im.size==(1600,1600) and all(im.getpixel(v)==(255,255,255) for v in ((0,0),(1599,0),(0,1599),(1599,1599)))
+mask=np.uint8((255-np.asarray(canvas).min(axis=2))>24)
+n,_,stats,_=cv2.connectedComponentsWithStats(mask)
+s=[v for v in stats[1:] if v[4]>40]
+x0=min(v[0] for v in s); y0=min(v[1] for v in s); x1=max(v[0]+v[2] for v in s); y1=max(v[1]+v[3] for v in s)
+print((x0,y0,x1,y1),sock_layer.getbbox(),hashlib.sha256(out.read_bytes()).hexdigest())
+

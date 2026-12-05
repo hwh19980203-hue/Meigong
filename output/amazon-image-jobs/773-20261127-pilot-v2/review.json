@@ -1,0 +1,128 @@
+{
+  "identity": {
+    "job_id": "773-20261127-pilot-v2",
+    "product_id": "773 / 08US-FBA-ZLM-XLH-001 / B0GZNVZ6YH",
+    "store": "AOTIAN-HF",
+    "marketplace": "US",
+    "version": "Archived pink-and-white photographed sample, 2026-06; experimental layout",
+    "confirmed_by": "Existing product record and nine locally reviewed photographs (archived sample only)",
+    "retail_unit": "2 sets; each set has 5 GOD-row and 7 BLESS-row flags plus 4 bows"
+  },
+  "master": {
+    "path": "D:\\黑伞美工\\output\\amazon-image-jobs\\773-20261127-input\\neutralized\\photo-double-set.png",
+    "sha256": "8f1acad5cac0b7fbc8ecff629db4e5337c47cd5d72f0c44ce35703e7dce84b58",
+    "size": [
+      1200,
+      830
+    ]
+  },
+  "photos": [
+    {
+      "path": "D:\\黑伞美工\\raw\\cases\\773-两套God Bless拉旗装饰\\773-cct-2.jpg",
+      "sha256": "b32d8e9bc3e690a4e679abeec234cd7d60903a7bbe3be410d61a0cd5d816374b",
+      "size": [
+        3072,
+        4096
+      ]
+    },
+    {
+      "path": "D:\\黑伞美工\\raw\\cases\\773-两套God Bless拉旗装饰\\773-detail-3.jpg",
+      "sha256": "5a204474aca0adf8fba3d65f32663d028a656b859a37cdd03b8f326039504855",
+      "size": [
+        4096,
+        3072
+      ]
+    },
+    {
+      "path": "D:\\黑伞美工\\raw\\cases\\773-两套God Bless拉旗装饰\\773-extra-a.jpg",
+      "sha256": "0bf6c76e88050928a9a943717dec98fc581fb781a9d22ce79c45a680c6a7512f",
+      "size": [
+        4096,
+        3072
+      ]
+    },
+    {
+      "path": "D:\\黑伞美工\\raw\\cases\\773-两套God Bless拉旗装饰\\773-extra-b.jpg",
+      "sha256": "e01d443424fa09b122dbdd48d26f4d637801530eb0843e4025eb9f88dcc6762d",
+      "size": [
+        4096,
+        3072
+      ]
+    },
+    {
+      "path": "D:\\黑伞美工\\raw\\cases\\773-两套God Bless拉旗装饰\\773-scene1-4.jpg",
+      "sha256": "46a2d26a9caafea449c334cd15621d7ef3855b36ecb5645169e1957d1ba2dca1",
+      "size": [
+        4096,
+        3072
+      ]
+    },
+    {
+      "path": "D:\\黑伞美工\\raw\\cases\\773-两套God Bless拉旗装饰\\773-scene2-5.jpg",
+      "sha256": "d3c343a0e52be01702206d5e6f2590842f6622fc0143dfa9048c963f37ce2fb7",
+      "size": [
+        4096,
+        3072
+      ]
+    },
+    {
+      "path": "D:\\黑伞美工\\raw\\cases\\773-两套God Bless拉旗装饰\\773-scene3-6.jpg",
+      "sha256": "083adabe577e2729ee8f88ec10595f8a01bdf3cac62658a822c8690884cf9cba",
+      "size": [
+        4096,
+        3072
+      ]
+    },
+    {
+      "path": "D:\\黑伞美工\\raw\\cases\\773-两套God Bless拉旗装饰\\773-scene4-7.jpg",
+      "sha256": "0a19c54cedf8c008ccba32bf619f2b2b779b77bf37bf943ce9201a47171a69ba",
+      "size": [
+        4096,
+        3072
+      ]
+    },
+    {
+      "path": "D:\\黑伞美工\\raw\\cases\\773-两套God Bless拉旗装饰\\773-st-1.jpg",
+      "sha256": "397160e43078d475dba081f08d2ff264ec955bd007c9805a9bfe21c9ea1a70c5",
+      "size": [
+        4096,
+        3072
+      ]
+    }
+  ],
+  "status": "draft_pending_review",
+  "main": {
+    "subject_box": [
+      104,
+      291,
+      1392,
+      1018
+    ],
+    "canvas": [
+      1600,
+      1600
+    ],
+    "subject_upscaled": true
+  },
+  "background": {
+    "path": "D:\\黑伞美工\\raw\\assets\\generated\\2026-11-27T09-41-36-477Z-773-20261127-baptism-wall-background.jpg",
+    "sha256": "70ba2080b1b0ca43e1a3058dc8b9c9366d2c3e4f02a523253aee56b368bb0a5e",
+    "size": [
+      1376,
+      768
+    ]
+  },
+  "scene": {
+    "subject_box": [
+      402,
+      68,
+      861,
+      630
+    ],
+    "canvas": [
+      1600,
+      900
+    ],
+    "subject_upscaled": false
+  }
+}

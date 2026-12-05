@@ -1,0 +1,30 @@
+[
+  {
+    "name": "01-首图（ST）.jpg",
+    "sha256": "38cebdaec3224c1dbd37c836ac28a031dbc0ae7d3bf119defca308ed11391ee1"
+  },
+  {
+    "name": "02-尺寸数量细节图.jpg",
+    "sha256": "91b027750753957b1b5ee55391d0b22e3491b7ccc9b86cba076cd710de5a03f1"
+  },
+  {
+    "name": "03-展示图（CCT）.jpg",
+    "sha256": "15b86c9b9bbbbc73ac864759c8c68e4c40b58ff2ce777f0b7900bfacc119563d"
+  },
+  {
+    "name": "04-细节图（XJT）.jpg",
+    "sha256": "56ebdb4235bcd863fc06010ea1ad1418ea7518765b4a752f36948fa1d3cd300b"
+  },
+  {
+    "name": "05-场景图1-越南新年佩戴.jpg",
+    "sha256": "90957b3001345019034d111e0b5f2c140b4938316f2a5283bc72eff68446ae90"
+  },
+  {
+    "name": "06-场景图2-越南新年装饰.jpg",
+    "sha256": "809d0b480ec935990a77607c6aa2d998cf1ddb61bd2f8bfe07824dc6845ad625"
+  },
+  {
+    "name": "07-场景图3-越南新年团圆.jpg",
+    "sha256": "00a6a5c37fcfe789e45e068dfac4d74671e2989ca9007824be1a7588a5430586"
+  }
+]

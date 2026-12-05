@@ -1,0 +1,83 @@
+{
+  "identity": {
+    "job_id": "1057-main-six-pairs-v6",
+    "product_id": "1057 / 03CA-FBA-FXY-CXY-015A / B0HNK1SK42",
+    "store": "HEISANTEC-CA",
+    "marketplace": "CA",
+    "version": "1057 supplied sample photos",
+    "confirmed_by": "Local project documentation and photo cross-check",
+    "retail_unit": "Live Feishu 1057 rev 65958: six pairs, six colors. OPP bags, bows, cupcake boxes are included but counts unspecified."
+  },
+  "master": {
+    "path": "D:\\黑伞美工\\output\\1057-main-review\\photo-master-v6-pairs.png",
+    "sha256": "9190137f0ff93bb82a34c59feba24aa778c29343177756eec0557937a022c9f1",
+    "size": [
+      1600,
+      1600
+    ]
+  },
+  "photos": [
+    {
+      "path": "D:\\黑伞美工知识库\\1057\\袜子实拍\\img_v3_0217u_203b9604-4d92-4aac-ad70-f3c59e223a5g.jpg",
+      "sha256": "349ab4abb89f602d14f31ee154e92e26dde83625c0a20bb522ecd5ae6dd9e99c",
+      "size": [
+        4096,
+        3072
+      ]
+    },
+    {
+      "path": "D:\\黑伞美工知识库\\1057\\袜子实拍\\img_v3_0217u_39127073-7a0b-4207-b71c-68e73d4ebeag.jpg",
+      "sha256": "629d9dd9ebcbf24cbf8265b265277f15c4141624f3964808a896c1cb003c332c",
+      "size": [
+        4096,
+        3072
+      ]
+    },
+    {
+      "path": "D:\\黑伞美工知识库\\1057\\袜子实拍\\img_v3_0217u_9688f79a-b3fc-4511-b52f-9da68f40fbbg.jpg",
+      "sha256": "66be691ae207fb1911105165e547cf15f22367217fdd522b72724ea21531386f",
+      "size": [
+        4096,
+        3072
+      ]
+    },
+    {
+      "path": "D:\\黑伞美工知识库\\1057\\袜子实拍\\img_v3_0217u_d9bec1d2-29cd-48cd-8e4c-4b91708b0a3g.jpg",
+      "sha256": "0f6cdaa9ea05969fa948adc4eaee08fa76029f93f2a574165f23f73f73a36a97",
+      "size": [
+        4096,
+        3072
+      ]
+    },
+    {
+      "path": "D:\\黑伞美工知识库\\1057\\袜子实拍\\img_v3_0217u_f266861e-cc8b-4430-a550-0957c85427bg.jpg",
+      "sha256": "d99cf43100ab763e488039906860ec99c79da2ca5c78029122ed54584a9ab17b",
+      "size": [
+        4096,
+        3072
+      ]
+    },
+    {
+      "path": "D:\\黑伞美工知识库\\1057\\袜子实拍\\img_v3_0217u_ff13a804-a964-4abd-a566-d4f32812008g.jpg",
+      "sha256": "f1a8a8d87c011691df63d9595768a99b0df695c8e14c1ac2bb8a05b82987abff",
+      "size": [
+        4096,
+        3072
+      ]
+    }
+  ],
+  "status": "draft_pending_review",
+  "main": {
+    "subject_box": [
+      104,
+      208,
+      1392,
+      1183
+    ],
+    "canvas": [
+      1600,
+      1600
+    ],
+    "subject_upscaled": true
+  }
+}

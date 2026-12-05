@@ -1,0 +1,28 @@
+[
+  {
+    "imagePosition": "02",
+    "model": "nano-banana-2.1",
+    "resolution": "1K",
+    "reference": "none"
+  },
+  {
+    "imagePosition": "03",
+    "model": "nano-banana-2.1",
+    "resolution": "1K",
+    "reference": "none"
+  },
+  {
+    "imagePosition": "04",
+    "model": "nano-banana-2.1",
+    "resolution": "1K",
+    "prompt": "Use the reference only for scene and hand posture. Create a realistic square blank photo plate for a Lunar New Year packing moment, a warm off-white linen cloth on chestnut table. Preserve the original camera angle, composition and the woman's natural red-sleeved hands, photo-realistic. The upper hand from upper right gently pinches EMPTY AIR at x about 37%, y43%, thumb and index facing down. Lower hand from right holds EMPTY AIR softly at the side of an imaginary upright small pouch, fingertips around x52%, y56%. Preserve the gap and available tabletop for a small pouch centered near x44%, y69%. Genuine adult fingertips. Keep any blossom and mandarins soft and peripheral at far left. Do not draw or include a pouch, any package, box, necklace, pendant, rope, cord or held item. No text or graphics. Modest warm real sunlight and coherent shadows. Blank photo plate only.",
+    "reference": "Existing product-free scene plate"
+  },
+  {
+    "imagePosition": "05",
+    "model": "nano-banana-2.1",
+    "resolution": "1K",
+    "prompt": "Use the reference to keep the same adult Vietnamese woman's recognizable face, expression, ivory Vietnamese modern áo dài, naturally held cupped hand, warm spring room and the same composition. Make a natural premium square photo without any products. The woman faces front with level shoulders and a clear naturally centered neckline, both lateral ends of neckline around y46%, mid torso visible, smooth unstylized fabric, and dark hair behind the neck so there is an unambiguous clean line around both sides of her neck for a necklace to be composited later. Small yellow mai blossom vase softly visible on left as in reference. Her hand in front of her LEFT chest in image, near x46%, y75%, gently holds the AIR with visible fingertips and some free empty space above. No necklace, cords, drawstring bag, jewelry, accessories or anything in hands, no text. Real photography, natural scale and anatomy.",
+    "reference": "Existing product-free scene plate"
+  }
+]

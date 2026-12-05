@@ -1,0 +1,86 @@
+[
+  {
+    "key": "red",
+    "code": "1063-red32-01",
+    "n": 2633,
+    "px": 0.133,
+    "scale_ratio": 1.000462
+  },
+  {
+    "key": "pink",
+    "code": "1063-pink32-01",
+    "n": 1826,
+    "px": 0.133,
+    "scale_ratio": 1.000088
+  },
+  {
+    "key": "flatred",
+    "code": "1063-red-04",
+    "n": 214,
+    "px": 0.159,
+    "scale_ratio": 1.000148
+  },
+  {
+    "key": "flatpink",
+    "code": "1063-pink-04",
+    "n": 342,
+    "px": 0.153,
+    "scale_ratio": 1.001196
+  },
+  {
+    "key": "heart",
+    "code": "1066-01",
+    "n": 1472,
+    "px": 0.126,
+    "scale_ratio": 1.000571
+  },
+  {
+    "key": "squad",
+    "code": "1066-05",
+    "n": 634,
+    "px": 0.129,
+    "scale_ratio": 1.000301
+  },
+  {
+    "key": "favor",
+    "code": "1066-07",
+    "n": 784,
+    "px": 0.108,
+    "scale_ratio": 1.000429
+  },
+  {
+    "key": "rainbow",
+    "code": "1066-06",
+    "n": 758,
+    "px": 0.121,
+    "scale_ratio": 1.000374
+  },
+  {
+    "key": "gifts",
+    "code": "1066-06",
+    "n": 714,
+    "px": 0.123,
+    "scale_ratio": 1.000697
+  },
+  {
+    "key": "be",
+    "code": "1066-04",
+    "n": 122,
+    "px": 0.32,
+    "scale_ratio": 1.001745
+  },
+  {
+    "key": "roll",
+    "code": "1066-01",
+    "n": 272,
+    "px": 0.097,
+    "scale_ratio": 1.000627
+  },
+  {
+    "key": "fill",
+    "code": "1066-01",
+    "n": 1020,
+    "px": 0.096,
+    "scale_ratio": 1.000705
+  }
+]

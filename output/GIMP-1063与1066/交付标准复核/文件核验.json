@@ -1,0 +1,502 @@
+[
+  {
+    "variant": "A-红色16个",
+    "slot": 1,
+    "item": "1063",
+    "hash": "f3611a43f616083b866bfd7f59a1ef89a00387ff71abd815b30f6322ed994dfa",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB",
+    "border_white_pct": 100.0,
+    "bbox235": [
+      56,
+      184,
+      1567,
+      1378
+    ],
+    "long_axis_pct": 94.44,
+    "short_axis_pct": 74.62
+  },
+  {
+    "variant": "A-红色16个",
+    "slot": 2,
+    "item": "1063",
+    "hash": "001e71091ab4a259a6bfbc169dad72e054f20adf22e36bb1e2cda92ce0ee43e2",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  },
+  {
+    "variant": "A-红色16个",
+    "slot": 3,
+    "item": "1063",
+    "hash": "5d11cf287b7244d4cdb6dc930be8f95653196146cfc605c188f9ec0aca8696e7",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  },
+  {
+    "variant": "A-红色16个",
+    "slot": 4,
+    "item": "1063",
+    "hash": "2fcb8d5e6aaad611fb4f68ca3c053dad7f8eee1d20a7e5374bc6630cd354ccea",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  },
+  {
+    "variant": "A-红色16个",
+    "slot": 5,
+    "item": "1063",
+    "hash": "2aa228095e922eeae67c813dccfc5ec6ebefd420c14c1d4f56a8cc51e16ddab2",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  },
+  {
+    "variant": "A-红色16个",
+    "slot": 6,
+    "item": "1063",
+    "hash": "96fd1d7318b5963e7659de64d565e3f94074415433445c93156e8d799283e967",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  },
+  {
+    "variant": "A-红色16个",
+    "slot": 7,
+    "item": "1063",
+    "hash": "a3dacd9f77b34204094bdd56e89546b39e55308febf70a110a47b2df71731ee0",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  },
+  {
+    "variant": "B-红色32个",
+    "slot": 1,
+    "item": "1063",
+    "hash": "8f7cf8a258de68d8bafae434175fbe322ad705ef2614dbad371b2fdf3816eab7",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB",
+    "border_white_pct": 100.0,
+    "bbox235": [
+      56,
+      184,
+      1569,
+      1378
+    ],
+    "long_axis_pct": 94.56,
+    "short_axis_pct": 74.62
+  },
+  {
+    "variant": "B-红色32个",
+    "slot": 2,
+    "item": "1063",
+    "hash": "b129b41b71af2d9cd3b11a3a14b1d725dcfeae9cda3c94d0b0f3e3ded1167b6a",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  },
+  {
+    "variant": "B-红色32个",
+    "slot": 3,
+    "item": "1063",
+    "hash": "5d11cf287b7244d4cdb6dc930be8f95653196146cfc605c188f9ec0aca8696e7",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  },
+  {
+    "variant": "B-红色32个",
+    "slot": 4,
+    "item": "1063",
+    "hash": "2fcb8d5e6aaad611fb4f68ca3c053dad7f8eee1d20a7e5374bc6630cd354ccea",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  },
+  {
+    "variant": "B-红色32个",
+    "slot": 5,
+    "item": "1063",
+    "hash": "2aa228095e922eeae67c813dccfc5ec6ebefd420c14c1d4f56a8cc51e16ddab2",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  },
+  {
+    "variant": "B-红色32个",
+    "slot": 6,
+    "item": "1063",
+    "hash": "96fd1d7318b5963e7659de64d565e3f94074415433445c93156e8d799283e967",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  },
+  {
+    "variant": "B-红色32个",
+    "slot": 7,
+    "item": "1063",
+    "hash": "a3dacd9f77b34204094bdd56e89546b39e55308febf70a110a47b2df71731ee0",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  },
+  {
+    "variant": "C-粉色16个",
+    "slot": 1,
+    "item": "1063",
+    "hash": "bc34d7820746d4ce23215f3facaa5c7636c3296da4ecb32dd07868ff703d225b",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB",
+    "border_white_pct": 100.0,
+    "bbox235": [
+      79,
+      185,
+      1567,
+      1378
+    ],
+    "long_axis_pct": 93.0,
+    "short_axis_pct": 74.56
+  },
+  {
+    "variant": "C-粉色16个",
+    "slot": 2,
+    "item": "1063",
+    "hash": "3434b6173e0599302460e62efd07f61f4579247e7470638062260aa06b6015a8",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  },
+  {
+    "variant": "C-粉色16个",
+    "slot": 3,
+    "item": "1063",
+    "hash": "1eb7334f9f4ffe58a4ee11997ecd9875c5b78fb5364e01eb5b86ddebff7d5aef",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  },
+  {
+    "variant": "C-粉色16个",
+    "slot": 4,
+    "item": "1063",
+    "hash": "0e9c600a4a03d4f3405e5928414a069dad6538b14a184add7ef66d71b9019c50",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  },
+  {
+    "variant": "C-粉色16个",
+    "slot": 5,
+    "item": "1063",
+    "hash": "e92540ac2f3c6736eceb1c93d9c22a8a646495ddd6b2872273f7ebe026ea5adb",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  },
+  {
+    "variant": "C-粉色16个",
+    "slot": 6,
+    "item": "1063",
+    "hash": "5fdbf0c73f9b37fe3cd810d8f8d833cd7822259fdd503324e8b40c50ec4ed2e4",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  },
+  {
+    "variant": "C-粉色16个",
+    "slot": 7,
+    "item": "1063",
+    "hash": "1a547b27227ded1b8019648315a8e325a367f12cfbbaf388f71115474682aa37",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  },
+  {
+    "variant": "D-粉色32个",
+    "slot": 1,
+    "item": "1063",
+    "hash": "5801aa34de5f8c71fad6efa4449c3dfe68b223e68a2b0b9555f8a8e98939789d",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB",
+    "border_white_pct": 100.0,
+    "bbox235": [
+      79,
+      185,
+      1569,
+      1378
+    ],
+    "long_axis_pct": 93.12,
+    "short_axis_pct": 74.56
+  },
+  {
+    "variant": "D-粉色32个",
+    "slot": 2,
+    "item": "1063",
+    "hash": "103ae1755a4948b862db760a797efde5b9f86ec25b6230d134f79654a562da8e",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  },
+  {
+    "variant": "D-粉色32个",
+    "slot": 3,
+    "item": "1063",
+    "hash": "1eb7334f9f4ffe58a4ee11997ecd9875c5b78fb5364e01eb5b86ddebff7d5aef",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  },
+  {
+    "variant": "D-粉色32个",
+    "slot": 4,
+    "item": "1063",
+    "hash": "0e9c600a4a03d4f3405e5928414a069dad6538b14a184add7ef66d71b9019c50",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  },
+  {
+    "variant": "D-粉色32个",
+    "slot": 5,
+    "item": "1063",
+    "hash": "e92540ac2f3c6736eceb1c93d9c22a8a646495ddd6b2872273f7ebe026ea5adb",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  },
+  {
+    "variant": "D-粉色32个",
+    "slot": 6,
+    "item": "1063",
+    "hash": "5fdbf0c73f9b37fe3cd810d8f8d833cd7822259fdd503324e8b40c50ec4ed2e4",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  },
+  {
+    "variant": "D-粉色32个",
+    "slot": 7,
+    "item": "1063",
+    "hash": "1a547b27227ded1b8019648315a8e325a367f12cfbbaf388f71115474682aa37",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  },
+  {
+    "variant": "六款各一",
+    "slot": 1,
+    "item": "1066",
+    "hash": "75b2eb2b0fb43da4a7a9b97fd792c429e1864c86663b424b5e7e07d12f715812",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB",
+    "border_white_pct": 100.0,
+    "bbox235": [
+      179,
+      142,
+      1516,
+      1506
+    ],
+    "long_axis_pct": 85.25,
+    "short_axis_pct": 83.56
+  },
+  {
+    "variant": "六款各一",
+    "slot": 2,
+    "item": "1066",
+    "hash": "76bd0c51c5f325bbb4ccb09c3aa9eb28708473950cdad1a2f8ed463b5a2c4cae",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  },
+  {
+    "variant": "六款各一",
+    "slot": 3,
+    "item": "1066",
+    "hash": "77816780551e27d9018b90ef9ce25a128107ab0be6539fe233bdb036361cad00",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  },
+  {
+    "variant": "六款各一",
+    "slot": 4,
+    "item": "1066",
+    "hash": "eea1cf468a496159bb484a86cbf523ef75f8aaa2796b695bfdc12814a1f82fc8",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  },
+  {
+    "variant": "六款各一",
+    "slot": 5,
+    "item": "1066",
+    "hash": "6f27521d3da1579c4e7d2fafc0b3897ffd0e1c74ed6b57d2b2d1d3fda707893d",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  },
+  {
+    "variant": "六款各一",
+    "slot": 6,
+    "item": "1066",
+    "hash": "43993cbd48faff2d48d2256d2c2fd1b5a3236e6505a678e0c032a47042f981f7",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  },
+  {
+    "variant": "六款各一",
+    "slot": 7,
+    "item": "1066",
+    "hash": "cc5b6e97e1b6988ec643c57be8b94d4781682d6553314a69756681beb73f6e0c",
+    "three_paths_match": true,
+    "size": [
+      1600,
+      1600
+    ],
+    "fmt": "JPEG",
+    "profile": "GIMP built-in sRGB"
+  }
+]

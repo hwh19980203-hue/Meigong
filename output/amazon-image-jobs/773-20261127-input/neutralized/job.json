@@ -1,0 +1,30 @@
+{
+  "job_id": "773-20261127-pilot-v2",
+  "product_id": "773 / 08US-FBA-ZLM-XLH-001 / B0GZNVZ6YH",
+  "store": "AOTIAN-HF",
+  "marketplace": "US",
+  "version": "Archived pink-and-white photographed sample, 2026-06; experimental layout",
+  "confirmed_by": "Existing product record and nine locally reviewed photographs (archived sample only)",
+  "retail_unit": "2 sets; each set has 5 GOD-row and 7 BLESS-row flags plus 4 bows",
+  "photos": [
+    "D:\\黑伞美工\\raw\\cases\\773-两套God Bless拉旗装饰\\773-cct-2.jpg",
+    "D:\\黑伞美工\\raw\\cases\\773-两套God Bless拉旗装饰\\773-detail-3.jpg",
+    "D:\\黑伞美工\\raw\\cases\\773-两套God Bless拉旗装饰\\773-extra-a.jpg",
+    "D:\\黑伞美工\\raw\\cases\\773-两套God Bless拉旗装饰\\773-extra-b.jpg",
+    "D:\\黑伞美工\\raw\\cases\\773-两套God Bless拉旗装饰\\773-scene1-4.jpg",
+    "D:\\黑伞美工\\raw\\cases\\773-两套God Bless拉旗装饰\\773-scene2-5.jpg",
+    "D:\\黑伞美工\\raw\\cases\\773-两套God Bless拉旗装饰\\773-scene3-6.jpg",
+    "D:\\黑伞美工\\raw\\cases\\773-两套God Bless拉旗装饰\\773-scene4-7.jpg",
+    "D:\\黑伞美工\\raw\\cases\\773-两套God Bless拉旗装饰\\773-st-1.jpg"
+  ],
+  "master": "D:\\黑伞美工\\output\\amazon-image-jobs\\773-20261127-input\\neutralized\\photo-double-set.png",
+  "master_origin": "own_photo_cutout",
+  "open_conflicts": [],
+  "scene": {
+    "fill": 0.7,
+    "center": [
+      0.52,
+      0.425
+    ]
+  }
+}

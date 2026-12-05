@@ -1,0 +1,32 @@
+[
+  {
+    "slot": "03-bg",
+    "prompt": "Square frame, straight overhead flatlay editorial photograph of a warm, rich walnut tabletop for Lunar New Year. Soft window light from the upper left. Thin dark-red plum blossom sprig crops in along the extreme upper left, tiny border detail of vermilion silk lower right, one red paper motif clipped along lower left edge. Decorations together less than 12% of image, give the middle 85% to completely empty uninterrupted warm walnut and believable wood texture. Refined Chinese New Year theme, premium real photography, low glare, depth in dark walnut. No merchandise, no cloth bags, no jewelry, no red cords, no packaging, no graphics, no text, no panels, no white borders. Purpose is a plain tabletop background with only peripheral Lunar New Year decoration.",
+    "model": "nano-banana-2.1",
+    "subject": "background and actors without merchandise"
+  },
+  {
+    "slot": "04-bg",
+    "prompt": "Square real photo, slightly overhead close-up side angle of a woman's hands at a Lunar New Year red-gift preparation table. Only her two normal adult hands with red knit sleeves visible and no face. Hands clustered on right. Her upper hand points fingers down into a relaxed EMPTY thumb-and-index pinch, around x=62%, y=31%. Her lower hand enters horizontally from the right and positions empty fingertips around x=72%, y=54%, as if steadying an object that is not yet present. Fingers anatomically realistic. Keep open blank area x=9%-70%, y=50%-89% to fit small item and jewelry later. Cream linen on warm walnut tabletop, little soft-focus mandarin oranges and dark red plum sprig in far left background; natural warm window light, real textures, premium restrained style. No necklace, no object in the hands, no red cord, no pouches, no gift box, no wrapping paper, no text. Hands plus quiet environment only.",
+    "model": "nano-banana-2.1",
+    "subject": "background and actors without merchandise"
+  },
+  {
+    "slot": "05-bg",
+    "prompt": "Square premium Vietnamese Lunar New Year Tết commercial lifestyle photograph. Centered mid-torso portrait of a cheerful 28-year-old adult Vietnamese woman, authentic features, wearing a warm almond ivory modern Vietnamese áo dài with smooth matte fabric and round open neckline, medium-length dark hair tied back so both sides of collar and front chest clean, lit by soft natural window light. Head fits in frame around x=52%, face from y=10% to 34%, chest at y=45%–65%. Near the LEFT side of her torso, around x=37% y=71%, her RIGHT hand holds its thumb and two fingers in a natural loose grasp with visible fingertips and EMPTY SPACE just above them at x=37% y=65%. Hand is far enough away from collar to leave x=43%-65% y=40%-68% completely free. A tiny Vietnamese yellow mai blossom branch in a ceramic vase sits to the left in a softly blurred family living room, restrained red Tet decor far right, warm chestnut wood tones and cream. Look into camera and smile naturally. No product, no red pouch, no bag, no necklace, no bracelet, no jewelry, no object in her hands, no writing or watermarks, no children, no other people. Photograph, not illustration.",
+    "model": "nano-banana-2.1",
+    "subject": "background and actors without merchandise"
+  },
+  {
+    "slot": "06-bg",
+    "prompt": "Square luxury editorial photo at home during Vietnamese Tet. An adult Vietnamese woman about 33 in an elegant dusty red Vietnamese áo dài stands toward the RIGHT of the frame, side profile at upper right, looking fondly toward a natural golden yellow mai blossom branch arrangement. The branch is on the LEFT, delicate yellow flowers in upper left and top only, a softer open cream area left of center below the branch from x=24%-47%, y=35%-74%, for a decoration to be added. At x=41%, y=33%, her raised hand is gently pinching a small thin bare twig with just thumb and index, arm elegantly extended from the right, with twig visible extending to x=29%. Lower foreground has warm walnut console and low pale ceramic vase at far left, restrained cream backdrop, sepia filtered daylight. Exactly one adult, no children. No necklace, no pendant, no cords, no gift pouch, no hanging decorations yet, no lettering, no graphic. Natural anatomically correct hand. The room is celebratory but clean.",
+    "model": "nano-banana-2.1",
+    "subject": "background and actors without merchandise"
+  },
+  {
+    "slot": "07b-bg",
+    "prompt": "Square cinematic but realistic commercial lifestyle photo of adult Vietnamese family at Tết dinner, exactly 3 adults. On the left seated father around 54 in muted rust áo dài smiles. At center adult daughter age 28 in ivory high-collared modern áo dài looks at her mother on the right with a genuine smile, chest and neckline visible. On the right mother about 52 in olive-gold Vietnamese silk áo dài extends only her LEFT arm gently forward to the daughter. Her left thumb and index finger are pinching EMPTY AIR just ABOVE adult daughter's open upward-facing receiving palm. Two hands precisely visible at x=57% and y=62–71%, small gap about 6cm between the mother's pinch ABOVE and daughter's palm BELOW so a small gift can later fit, her pinching fingers pointing down and overlapping the free space slightly. They gesture toward the same central point and the daughter's eyes naturally look at the gesture. They must be showing a recognizable handing-over motion with empty hands, no object yet. A warm walnut table begins below y=73%, at the right edge a plate with green-leaf wrapped Vietnamese bánh chưng, a few bowls, leave middle table mostly clear. Warm natural window light, Vietnamese yellow mai flowers subtly in soft focus at back, calm cream and gold highlight, restrained wine red accents, premium textile and skin texture. No children or extra people. Do not generate any gifts, red envelopes, bags, pouches, jewelry, necklaces, necklaces drawing, cords, writing, branding, borders or captions. Only the people, empty hands, background and a little culturally accurate meal.",
+    "model": "nano-banana-2.1",
+    "subject": "background and actors without merchandise"
+  }
+]
